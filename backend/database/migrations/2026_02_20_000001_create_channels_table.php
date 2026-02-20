@@ -6,6 +6,10 @@ return new class extends Migration {
     public function up(): void {
         Schema::create('channels', function (Blueprint $table) {
             $table->uuid('id')->primary();
+            $table->foreignUuid('organization_id')->constrained()->cascadeOnDelete();
+            $table->string('name');
+            $table->string('type')->default('public'); // public, private, direct
+            $table->json('members')->nullable();
             $table->timestamps();
         });
     }
