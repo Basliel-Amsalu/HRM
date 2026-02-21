@@ -4,4 +4,6 @@ use Illuminate\Database\Eloquent\Model;
 use Illuminate\Database\Eloquent\Concerns\HasUuids;
 class Channel extends Model {
     use HasUuids;
+    protected $fillable = ['organization_id', 'name', 'type', 'members'];
+    protected $casts = ['members' => 'array'];
 }
