@@ -1,4 +1,7 @@
-/node_modules
+node_modules
+frontend/dist
+backend/storage
+backend/bootstrap/cache
 /dist
 .env
 .env.local
