@@ -1,12 +1,12 @@
 {
     "name": "hrm/backend",
     "type": "project",
-    "description": "HRM Platform - Organizational Intelligence Backend",
-    "keywords": ["laravel", "hrm", "api"],
+    "description": "HRM Platform Backend",
     "require": {
         "php": "^8.2",
         "laravel/framework": "^11.0",
         "laravel/tinker": "^2.9",
+        "laravel/reverb": "^1.0",
         "tymon/jwt-auth": "^2.1",
         "spatie/laravel-permission": "^6.0"
     },
@@ -21,6 +21,14 @@
             "App\\": "app/",
             "Database\\Factories\\": "database/factories/",
             "Database\\Seeders\\": "database/seeders/"
+        }
+    },
+    "config": {
+        "optimize-autoloader": true,
+        "preferred-install": "dist",
+        "sort-packages": true,
+        "allow-plugins": {
+            "php-http/discovery": true
         }
     },
     "minimum-stability": "stable",
