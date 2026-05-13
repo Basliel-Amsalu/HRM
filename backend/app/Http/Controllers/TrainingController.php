@@ -7,6 +7,24 @@ class TrainingController extends Controller {
     public function index() {
         return TrainingCourse::where('organization_id', auth()->user()->organization_id)->get();
     }
+    public function store(Request $request) {
+        $validated = $request->validate([
+            'title' => 'required|string|max:255',
+            'description' => 'required|string',
+            'duration' => 'nullable|integer|min:1',
+            'duration_minutes' => 'nullable|integer|min:1',
+            'category' => 'nullable|string|max:255',
+            'type' => 'nullable|string|max:50',
+        ]);
+
+        return TrainingCourse::create([
+            'organization_id' => auth()->user()->organization_id,
+            'title' => $validated['title'],
+            'description' => $validated['description'],
+            'duration_minutes' => $validated['duration_minutes'] ?? $validated['duration'] ?? 30,
+            'provider' => $validated['category'] ?? 'Internal',
+        ]);
+    }
     public function myEnrollments() {
         return TrainingEnrollment::where('user_id', auth()->id())->with('course')->get();
     }

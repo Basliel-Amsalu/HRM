@@ -57,4 +57,22 @@ class AttendanceController extends Controller
 
         return $attendance->load('user:id,first_name,last_name');
     }
+
+    public function updatePolicy(Request $request)
+    {
+        $validated = $request->validate([
+            'type' => 'required|in:fixed,flexible,hourly',
+        ]);
+
+        $organization = auth()->user()->organization()->firstOrFail();
+        $settings = $organization->settings ?? [];
+        $settings['attendancePolicy'] = array_merge(
+            $settings['attendancePolicy'] ?? [],
+            ['type' => $validated['type']]
+        );
+
+        $organization->update(['settings' => $settings]);
+
+        return $organization;
+    }
 }

@@ -9,6 +9,8 @@ class Attendance extends Model
 {
     use HasUuids;
 
+    protected $appends = ['check_in', 'check_out', 'total_hours'];
+
     protected $fillable = [
         'organization_id',
         'user_id',
@@ -33,5 +35,26 @@ class Attendance extends Model
     public function organization()
     {
         return $this->belongsTo(Organization::class);
+    }
+
+    public function getCheckInAttribute()
+    {
+        return $this->clock_in?->toDateTimeString();
+    }
+
+    public function getCheckOutAttribute()
+    {
+        return $this->clock_out?->toDateTimeString();
+    }
+
+    public function getTotalHoursAttribute()
+    {
+        if (! $this->clock_in) {
+            return 0;
+        }
+
+        $end = $this->clock_out ?? now();
+
+        return round($this->clock_in->diffInMinutes($end) / 60, 2);
     }
 }

@@ -19,32 +19,52 @@ class OrganizationController extends Controller
             'name' => 'required|string|max:255',
         ]);
 
+        $slug = Str::slug($validated['name']);
+
         $org = Organization::create([
             'name' => $validated['name'],
-            'slug' => Str::slug($validated['name']),
+            'slug' => Organization::where('slug', $slug)->exists()
+                ? $slug . '-' . Str::lower(Str::random(6))
+                : $slug,
             'settings' => [
-                'customFields' => [],
-                'workflowTemplates' => []
+                'customEmployeeFields' => [],
+                'workflowTemplates' => [],
+                'attendancePolicy' => ['type' => 'flexible'],
+                'theme' => 'dark',
             ],
         ]);
 
         if (auth()->check()) {
             auth()->user()->update(['organization_id' => $org->id]);
+            setPermissionsTeamId($org->id);
             auth()->user()->syncRoles(['admin']);
         }
 
         return $org;
     }
 
-    public function show()
+    public function show(?string $id = null)
     {
-        return auth()->user()->organization()->with('users')->first();
+        $organization = auth()->user()->organization()->with('users')->firstOrFail();
+
+        abort_if($id && $organization->id !== $id, 403);
+
+        return $organization;
     }
 
-    public function update(Request $request)
+    public function update(Request $request, ?string $id = null)
     {
-        $org = auth()->user()->organization;
-        $org->update($request->only(['name', 'settings']));
-        return $org;
+        $org = auth()->user()->organization()->firstOrFail();
+
+        abort_if($id && $org->id !== $id, 403);
+
+        $validated = $request->validate([
+            'name' => 'sometimes|required|string|max:255',
+            'settings' => 'sometimes|required|array',
+        ]);
+
+        $org->update($validated);
+
+        return $org->fresh('users');
     }
 }
