@@ -7,8 +7,6 @@ import { OrganizationSetup } from './components/OrganizationSetup';
 import { Toaster } from './components/ui/sonner';
 import { QueryClient, QueryClientProvider } from '@tanstack/react-query';
 
-const queryClient = new QueryClient();
-
 function AppContent() {
   const { user, organization } = useStore();
 
@@ -25,13 +23,11 @@ function AppContent() {
 
 export default function App() {
   return (
-    <QueryClientProvider client={queryClient}>
-      <PersonnelProvider>
-        <div className="min-h-screen bg-background font-sans text-foreground transition-colors duration-300">
-          <AppContent />
-          <Toaster position="top-center" richColors />
-        </div>
-      </PersonnelProvider>
-    </QueryClientProvider>
+    <PersonnelProvider>
+      <div className="min-h-screen bg-background font-sans text-foreground transition-colors duration-300">
+        <AppContent />
+        <Toaster position="top-center" richColors />
+      </div>
+    </PersonnelProvider>
   );
 }
