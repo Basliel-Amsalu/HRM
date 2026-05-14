@@ -1,7 +1,8 @@
-import React, { useState } from 'react';
+import React, { useEffect, useState } from 'react';
 import { useStore } from '../store/useStore';
 import { useQuery, useMutation, useQueryClient } from '@tanstack/react-query';
 import { api } from '../lib/api';
+import { echo } from '../lib/echo';
 import { Card, CardHeader, CardTitle, CardDescription, CardContent } from './ui/card';
 import { Badge } from './ui/badge';
 import { Button } from './ui/button';
@@ -30,12 +31,25 @@ export function NoticeBoard() {
 
   const isAdmin = user?.roles?.some((r: any) => r.name === 'admin' || r.name === 'manager');
 
+  useEffect(() => {
+    if (!organization?.id) return;
+
+    const channel = echo.private(`organization.${organization.id}`)
+      .listen('.NoticeCreated', () => {
+        queryClient.invalidateQueries({ queryKey: ['notices', organization.id] });
+      });
+
+    return () => {
+      echo.leave(`organization.${organization.id}`);
+    };
+  }, [organization?.id, queryClient]);
+
   return (
     <div className="space-y-8 max-w-5xl mx-auto">
       <div className="flex items-center justify-between">
         <div>
           <h1 className="text-3xl font-bold tracking-tight">Notice Board</h1>
-          <p className="text-sm text-muted-foreground mt-1">Internal communications and architectural announcements.</p>
+          <p className="text-sm text-muted-foreground mt-1">Internal communications for specific roles or the whole company.</p>
         </div>
         {isAdmin && (
           <Dialog open={isAdding} onOpenChange={setIsAdding}>
@@ -47,7 +61,7 @@ export function NoticeBoard() {
             } />
             <DialogContent className="sm:max-w-xl">
               <DialogHeader>
-                <DialogTitle className="text-2xl font-bold tracking-tight">Propagate Announcement</DialogTitle>
+                <DialogTitle className="text-2xl font-bold tracking-tight">Create Announcement</DialogTitle>
               </DialogHeader>
               <AddNoticeForm onClose={() => setIsAdding(false)} />
             </DialogContent>
@@ -89,7 +103,7 @@ export function NoticeBoard() {
                <Info className="h-6 w-6 text-muted-foreground" />
             </div>
             <p className="text-sm font-bold uppercase tracking-widest text-muted-foreground">Board Empty</p>
-            <p className="text-xs text-muted-foreground mt-2 italic">Broadcast your first message to the organizational manifold.</p>
+            <p className="text-xs text-muted-foreground mt-2 italic">Create your first company announcement.</p>
           </div>
         )}
       </div>
@@ -111,7 +125,7 @@ function AddNoticeForm({ onClose }: { onClose: () => void }) {
     },
     onSuccess: () => {
       queryClient.invalidateQueries({ queryKey: ['notices'] });
-      toast.success("Notice propagated to the organizational board");
+      toast.success("Notice posted");
       onClose();
     }
   });

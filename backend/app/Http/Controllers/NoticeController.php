@@ -2,6 +2,7 @@
 
 namespace App\Http\Controllers;
 
+use App\Events\NoticeCreated;
 use App\Models\Notice;
 use Illuminate\Http\Request;
 
@@ -33,7 +34,11 @@ class NoticeController extends Controller
             'target_roles' => $validated['target_roles'] ?? [],
         ]);
 
-        return $notice->load('author:id,first_name,last_name');
+        $notice->load('author:id,first_name,last_name');
+
+        broadcast(new NoticeCreated($notice))->toOthers();
+
+        return $notice;
     }
 
     public function destroy($id)

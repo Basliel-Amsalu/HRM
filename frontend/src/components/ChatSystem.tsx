@@ -61,7 +61,7 @@ export function ChatSystem() {
     fetchMessages();
 
     const channel = echo.private(`channel.${activeChannel.id}`)
-      .listen('MessageSent', (e: any) => {
+      .listen('.MessageSent', (e: any) => {
         setMessages(prev => [...prev, e.message]);
       });
 
@@ -106,7 +106,7 @@ export function ChatSystem() {
           <div className="relative group">
             <Search className="absolute left-3 top-1/2 -translate-y-1/2 h-3.5 w-3.5 text-muted-foreground" />
             <Input 
-              placeholder="Search manifold..." 
+              placeholder="Search channels..." 
               className="pl-9 h-9 text-xs bg-background/50"
               value={searchTerm}
               onChange={(e) => setSearchTerm(e.target.value)}
@@ -225,7 +225,7 @@ export function ChatSystem() {
                   <Input 
                     value={newMessage}
                     onChange={(e) => setNewMessage(e.target.value)}
-                    placeholder="Transmit data to manifold..."
+                    placeholder="Write a message..."
                     className="border-none focus-visible:ring-0 px-0 h-9 bg-transparent"
                   />
                   <div className="flex items-center gap-1 shrink-0 px-2">
@@ -243,7 +243,7 @@ export function ChatSystem() {
                 </div>
               </form>
               <p className="text-[9px] text-center mt-3 font-bold uppercase tracking-[0.2em] text-muted-foreground/60 italic">
-                Secure end-to-end organizational encrypted channel
+                Project and team communication
               </p>
             </div>
           </>
