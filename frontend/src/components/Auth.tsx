@@ -55,20 +55,20 @@ export function Login() {
               FlexHR <span className="text-primary">OS.</span>
             </h1>
             <p className="mt-6 text-xl text-muted-foreground leading-relaxed font-light max-w-md">
-              The HRM architecture that <span className="text-foreground font-medium italic">conforms</span> to your unique organizational DNA.
+              A configurable HR platform for hiring, staff, interns, training, payroll, and projects.
             </p>
           </div>
 
           <div className="grid gap-6">
             <FeatureItem 
               icon={<Zap className="h-5 w-5 text-primary" />}
-              title="Fluid Workflows"
-              description="Architect processes that mirror your team's real-world flow."
+              title="Custom Workflows"
+              description="Define the exact hiring, onboarding, training, and evaluation steps your company uses."
             />
             <FeatureItem 
               icon={<Users className="h-5 w-5 text-primary" />}
-              title="Custom Personnel Schema"
-              description="Append dynamic attributes to your records instantly."
+              title="Flexible Staff Records"
+              description="Track the employee, intern, applicant, and project data that matters to your HR team."
             />
           </div>
         </motion.div>
@@ -79,9 +79,9 @@ export function Login() {
         >
           <Card className="border-none shadow-2xl bg-card">
             <CardHeader className="space-y-2 text-center pb-8 border-b">
-              <CardTitle className="text-3xl font-bold">Access Portal</CardTitle>
+              <CardTitle className="text-3xl font-bold">Sign in</CardTitle>
               <CardDescription className="text-sm font-medium uppercase tracking-[0.2em] text-muted-foreground">
-                Authenticated Entry Required
+                HR workspace access
               </CardDescription>
             </CardHeader>
             <CardContent className="pt-10">
@@ -111,14 +111,14 @@ export function Login() {
                   className="w-full h-14 text-sm font-bold uppercase tracking-[0.1em] transition-all mt-4"
                 >
                   {loading ? <Loader2 className="mr-2 h-4 w-4 animate-spin" /> : null}
-                  Access System
+                  Sign in
                 </Button>
               </form>
             </CardContent>
             <CardFooter className="pb-8 justify-center">
               <p className="text-[10px] font-bold uppercase tracking-widest text-muted-foreground flex items-center gap-2">
                 <Layout className="h-3 w-3" />
-                SECURE INFRASTRUCTURE • END-TO-END ENCRYPTED
+                SECURE HR WORKSPACE
               </p>
             </CardFooter>
           </Card>

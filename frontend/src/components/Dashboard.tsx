@@ -51,7 +51,7 @@ export function Dashboard() {
     { id: 'personnel', label: 'Personnel', icon: Users },
     { id: 'chat', label: 'Communications', icon: MessageSquare },
     { id: 'training', label: 'Learning Hub', icon: GraduationCap },
-    { id: 'talent', label: 'Talent Node', icon: Award },
+    { id: 'talent', label: 'Exams & Interviews', icon: Award },
     { id: 'integrity', label: 'Integrity', icon: ShieldAlert },
     { id: 'projects', label: 'Project Hub', icon: FolderKanban },
     { id: 'attendance', label: 'Attendance', icon: Clock },
@@ -229,9 +229,9 @@ function Overview() {
   return (
     <div className="space-y-12 animate-in fade-in slide-in-from-bottom-4 duration-500">
       <div>
-        <h1 className="text-4xl font-bold tracking-tight text-foreground">Operational Pulse</h1>
+        <h1 className="text-4xl font-bold tracking-tight text-foreground">Overview</h1>
         <p className="mt-2 text-xs font-bold uppercase tracking-[0.2em] text-muted-foreground">
-          {organization?.name} • Security Level: High • Role: {user?.roles?.[0]?.name || 'Staff'}
+          {organization?.name} • Role: {user?.roles?.[0]?.name || 'Staff'}
         </p>
       </div>
 
@@ -247,12 +247,12 @@ function Overview() {
           <CardHeader>
             <CardTitle className="text-xs font-bold uppercase tracking-widest text-primary flex items-center gap-2">
               <Megaphone className="h-4 w-4" />
-              Organizational Broadcast
+              Latest Announcement
             </CardTitle>
           </CardHeader>
           <CardContent className="space-y-6">
             <p className="text-sm text-muted-foreground border-l-2 border-primary pl-4 py-1 italic">
-              "System maintenance scheduled for Sunday. The architectural manifold is currently stable. All automated workflows are processing under the specified HR protocols."
+              "Use this workspace to manage hiring, interns, staff records, training, projects, payroll, attendance, and internal communication."
             </p>
             <div className="grid grid-cols-2 gap-4 pt-4">
                <button className="flex items-center gap-3 p-4 rounded-xl border bg-background hover:bg-muted transition-colors text-left group">
@@ -271,16 +271,16 @@ function Overview() {
           <CardHeader>
             <CardTitle className="text-xs font-bold uppercase tracking-widest text-primary flex items-center gap-2">
               <GitBranch className="h-4 w-4" />
-              Quick Deployment
+              Quick Actions
             </CardTitle>
           </CardHeader>
           <CardContent className="flex flex-col h-full justify-center gap-4 py-2">
             <p className="text-sm text-muted-foreground mb-4">
-              Instantiate a new hiring cycle or personnel project immediately based on the current manifold blueprints.
+              Start a hiring process, onboarding workflow, or project proposal from your configured templates.
             </p>
             <div className="grid grid-cols-2 gap-4 pb-4">
               <Button className="h-12 text-[10px] uppercase font-bold tracking-widest gap-2 shadow-lg shadow-primary/20">
-                 New Cycle
+                 New Workflow
                  <ChevronRight className="h-4 w-4" />
               </Button>
               <Button variant="outline" className="h-12 text-[10px] uppercase font-bold tracking-widest">
@@ -307,4 +307,3 @@ function OverviewStat({ label, value, trend }: { label: string, value: string, t
 }
 
 // END OF FILE
-
