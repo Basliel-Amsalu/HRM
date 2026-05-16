@@ -5,4 +5,12 @@ backend/bootstrap/cache
 /dist
 .env
 .env.local
+**/.env
+**/.env.*
+**/*.env
+**/*.env.*
+composer.lock
+package-lock.json
+yarn.lock
+pnpm-lock.yaml
 .architectural_source
